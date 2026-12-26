@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <link rel="stylesheet"
+          href="katex/katex.min.css">
+
+    <script src="katex/katex.min.js"></script>
+
+    <script src="katex/contrib/mhchem.min.js"></script>
+
+    <script src="katex/contrib/auto-render.min.js"></script>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a111b;
+            color: #e2e8f0;
+            font-family: "Segoe UI", sans-serif;
+            font-size: 15px;
+            line-height: 1.8;
+            margin: 0;
+            padding: 22px;
+            overflow-wrap: anywhere;
+        }
+
+        .message {
+            margin-bottom: 24px;
+            padding: 18px;
+            border-radius: 12px;
+            animation: appear 0.25s ease-out;
+        }
+
+        .assistant {
+            background: #101c29;
+            border: 1px solid #203447;
+        }
+
+        .user {
+            background: #142437;
+            border: 1px solid #263b51;
+        }
+
+        .system {
+            background: #111827;
+            border: 1px solid #263341;
+        }
+
+        .header {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+        }
+
+        .message-text {
+            white-space: pre-wrap;
+        }
+
+        .katex {
+            font-size: 1.15em;
+            color: #e0f7ff;
+            white-space: nowrap;
+        }
+
+        .katex-display {
+            background: #080f19;
+            border: 1px solid #203347;
+            border-radius: 10px;
+            padding: 18px 12px;
+            margin: 20px 0;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a111b;
+        }
+
+        @keyframes appear {
+
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div id="conversation"></div>
+
+    <script>
+
+        function addMessage(speaker, text, timestamp) {
+
+            const conversation =
+                document.getElementById("conversation");
+
+            const message = document.createElement("div");
+
+            const type =
+                speaker === "YOU" ? "user" :
+                speaker === "INTEL" ? "assistant" :
+                "system";
+
+            message.className = "message " + type;
+
+            const header = document.createElement("div");
+
+            header.className = "header";
+
+            header.style.color =
+                speaker === "YOU" ? "#a5b4fc" :
+                speaker === "ERROR" ? "#f87171" :
+                "#67e8f9";
+
+            header.textContent =
+                speaker + " / " + timestamp;
+
+            const content = document.createElement("div");
+
+            content.className = "message-text";
+
+            // Treat AI responses as text, not executable HTML.
+
+            content.textContent = text;
+
+            message.appendChild(header);
+            message.appendChild(content);
+
+            conversation.appendChild(message);
+
+            // Render mathematics and chemical equations.
+
+            if (typeof renderMathInElement === "function") {
+
+                renderMathInElement(content, {
+
+                    delimiters: [
+
+                        {
+                            left: "$$",
+                            right: "$$",
+                            display: true
+                        },
+
+                        {
+                            left: "\\[",
+                            right: "\\]",
+                            display: true
+                        },
+
+                        {
+                            left: "\\(",
+                            right: "\\)",
+                            display: false
+                        },
+
+                        {
+                            left: "$",
+                            right: "$",
+                            display: false
+                        }
+
+                    ],
+
+                    throwOnError: false,
+                    strict: "ignore",
+                    trust: false,
+                    maxExpand: 1000,
+                    maxSize: 20
+
+                });
+
+            }
+
+            requestAnimationFrame(() => {
+
+                window.scrollTo(
+                    0,
+                    document.body.scrollHeight
+                );
+
+            });
+
+        }
+
+        function clearChat() {
+
+            document.getElementById(
+                "conversation"
+            ).replaceChildren();
+
+        }
+
+    </script>
+
+</body>
+
+</html>

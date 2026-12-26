@@ -1,0 +1,37 @@
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# AI models
+models/
+*.gguf
+*.safetensors
+*.pth
+*.onnx
+
+# Private data
+data/
+memory/
+logs/
+screenshots/
+recordings/
+*.db
+*.sqlite
+*.sqlite3
+
+# Credentials
+.env
+.env.*
+secrets.json
+config.local.py
+
+# Build files
+build/
+dist/
+*.log
+
+# Editor settings
+.vscode/
+.idea/
